@@ -1,12 +1,26 @@
 # Crowd Monitoring and Stampede Risk Prediction
 
-This project runs a real-time crowd analysis pipeline for person detection, density monitoring, movement analysis, short-term density prediction, and stampede-risk alerts.
+This project implements a real-time AI-powered crowd monitoring system for person detection, density estimation, movement analysis, short-term density prediction, and stampede-risk alert generation. The system leverages computer vision and deep learning to improve public safety in crowded environments.
 
-The detector is now configured for high recall by default. It uses YOLOv8 on the full frame plus overlapping tiles, which is slower but detects far more people in dense scenes than a single full-frame pass.
-Single images are also supported: use an image path as `--source` and a `.png` or `.jpg` path as `--output`.
+---
 
-For the full file-by-file algorithm report, see `DETECTION_REPORT.md`.
-For the project pipeline, see `PROJECT_PIPELINE.md`.
+## Introduction
+
+Crowd safety has become a critical requirement in public spaces such as transportation hubs, stadiums, religious gatherings, festivals, and other large-scale events. Traditional manual monitoring methods are difficult to scale and often fail to respond quickly to rapidly changing crowd conditions.
+
+This project presents an intelligent computer vision pipeline that continuously detects people, estimates crowd density, tracks movement patterns, forecasts near-future crowd pressure, and generates real-time stampede-risk alerts. By providing early warnings, the system enables authorities to take proactive measures before dangerous situations escalate.
+
+---
+
+## Features
+
+- 🎯 Real-time person detection using **YOLOv8**
+- 📊 Crowd density estimation and heatmap generation
+- 👥 Multi-object tracking for movement analysis
+- 📈 Short-term crowd density prediction using **LSTM**
+- ⚠️ Real-time stampede-risk prediction and alert system
+- 🖥️ Support for webcam, video files, and images
+- 📹 Annotated output with detections, IDs, density maps, and risk labels
 
 ## Project Structure
 
@@ -155,49 +169,64 @@ Stop display mode with `q`. Stop headless mode with `Ctrl + C`.
 14. Scale stampede risk down when too few people are present for a crowd-risk event.
 15. Calculate stampede risk and alert status.
 16. Draw overlay and write/display the output frame. If `--output` ends in `.png`, `.jpg`, `.jpeg`, `.bmp`, `.tif`, `.tiff`, or `.webp`, one annotated image is written.
+---
 
-## Sensor CSV Format
+## 📸 Sample Outputs
 
-Accepted format with a named column:
+The following outputs demonstrate the performance of the Crowd Monitoring and Stampede Risk Prediction system under different scenarios. The pipeline performs real-time person detection, multi-object tracking, crowd density estimation, movement analysis, and stampede-risk prediction, providing visual insights that help authorities monitor crowd conditions effectively.
 
-```csv
-timestamp,device_count
-0,120
-1,128
-2,131
-```
+<img width="2320" height="1080" alt="debug_first_frame" src="https://github.com/user-attachments/assets/eef42b49-b7e5-4f10-bc1f-31248373cc3a" />
 
-Accepted single-column format:
 
-```csv
-120
-128
-131
-```
+<img width="279" height="509" alt="Output2" src="https://github.com/user-attachments/assets/604f291c-5331-4be7-9cf5-9f7df0e2abe6" />
 
-## Troubleshooting
 
-If video path is not found:
 
-```powershell
-Get-ChildItem .\data
-.\.venv\Scripts\python.exe main.py --source "data\crowd.mp4"
-```
 
-If OpenCV cannot open the file, close media players and verify the codec/extension is supported.
+---
 
-If the program is too slow, use:
-
-```powershell
-.\.venv\Scripts\python.exe main.py --source "data\crowd.mp4" --fast-mode --max-width 1280
-```
-
-If `pip show` prints a Windows Unicode error, set:
-
-```powershell
-$env:PYTHONUTF8="1"
-```
 
 ## Accuracy Notes
 
 No model can individually box people who are completely hidden behind others. For severe occlusion, use a larger YOLO model or a dedicated crowd/head detector trained for the same camera angle. The current code maximizes recall with the included `yolov8n.pt` model and estimates hidden-crowd pressure through density analysis.
+
+---
+
+## Conclusion
+
+This project provides an end-to-end framework for intelligent crowd monitoring and early stampede-risk prediction. By integrating high-recall person detection, multi-object tracking, density estimation, movement analysis, and short-term forecasting, the system delivers accurate crowd analytics in real time.
+
+The configurable balance between detection accuracy and inference speed makes it suitable for deployment in smart cities, transportation terminals, stadiums, religious gatherings, concerts, and other high-density public environments where continuous crowd surveillance is essential for ensuring public safety.
+
+---
+## Documentation
+
+For detailed implementation and algorithms:
+
+- 📄 **Detection Report:** `DETECTION_REPORT.md`
+- 📄 **Project Pipeline:** `PROJECT_PIPELINE.md`
+
+---
+
+## Applications
+
+- Smart City Surveillance
+- Railway & Metro Stations
+- Airports
+- Stadiums & Sports Events
+- Religious Gatherings
+- Concerts & Festivals
+- Emergency Crowd Management
+
+---
+
+## Tech Stack
+
+- Python
+- YOLOv8 (Ultralytics)
+- OpenCV
+- NumPy
+- PyTorch
+- SORT Tracker
+- TensorFlow / Keras (LSTM)
+- Matplotlib
